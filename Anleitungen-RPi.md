@@ -15,6 +15,10 @@ Anleitung [hier](https://tutorials-raspberrypi.de/raspberry-pi-ssh-windows-zugri
 
 Zugangsdaten `username: pi; password: raspberry`
 
+**FRAGE:** Wie bekomme ich den RPi ins Netzwerk? 
+
 ## Home Ordner
 Ordnern lokal mounten mit dem Befehl:
 `sshfs pi@raspberrypi:/home/pi /home/$USER/Projekte/RaspberryHomeMount/`
+
+**FRAGE:** Ist das eine Alternative zu samba? Was ist besser?

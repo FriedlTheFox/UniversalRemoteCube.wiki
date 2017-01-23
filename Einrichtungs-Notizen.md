@@ -1,9 +1,14 @@
-# Raspian auf SD installieren 
-https://www.raspberrypi.org/documentation/installation/installing-images/linux.md
+# Grundeinstellungen
 
-# Datei 'ssh' auf boot Partion anlegen damit SSH aktiviert ist
-username: pi
-password: raspberry
+## Image vorbereiten
+[Anleitung](https://www.raspberrypi.org/documentation/installation/installing-images/) für "RASPBIAN JESSIE LITE Minimal image based on Debian Jessie", da wir ohne Desktop arbeiten wollen.
 
-# Pi Home Ordner lokal mounten
-sshfs pi@raspberrypi:/home/pi /home/$USER/Projekte/RaspberryHomeMount/
+## SSH aktivieren
+
+Datei 'ssh' auf boot Partion anlegen damit SSH aktiviert ist
+- username: pi
+- password: raspberry
+
+## Home Ordner
+Ordnern lokal mounten mit dem Befehl:
+`sshfs pi@raspberrypi:/home/pi /home/$USER/Projekte/RaspberryHomeMount/`

@@ -19,11 +19,7 @@ username: pi
 password: raspberry
 ```
 
-## Passwort ändern
-
-```
-sudo passwd
-```
+Mit `passwd` kann das Kennwort geändert werden.
 
 ## Ordnerfreigabe
 
@@ -51,10 +47,14 @@ sudo smbpasswd -a pi
 sudo service samba reload
 ```
 
-Im Windows kann jetzt ein Netzlaufwerk angewählt werden "\\raspberrypi"
+Im Windows kann jetzt ein Netzlaufwerk angewählt werden "\\\\raspberrypi"
 
 ### via SSH
 Ordnern lokal mounten mit dem Befehl:
 ```
 sshfs pi@raspberrypi:/home/pi /home/$USER/Projekte/RaspberryHomeMount/
 ```
+
+# Install Skript
+
+Wenn Zugang vorhanden ist und alles fertig für den Start, dann [Shell Skript](https://github.com/FriedlTheFox/UniversalRemoteCube/blob/master/fresh_start.sh) auf den RPi kopieren und ausführen.

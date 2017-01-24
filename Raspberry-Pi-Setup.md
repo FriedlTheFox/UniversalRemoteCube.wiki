@@ -13,13 +13,48 @@ Anleitung [hier](https://tutorials-raspberrypi.de/raspberry-pi-ssh-windows-zugri
 
 2. Alternativ: mit Tastatur und HDMI Kabel verbinden und einloggen. Kommando `sudo raspi-config` aufrufen und SSH aktivieren. Danach neustarten. Fertig!
 
-Zugangsdaten `username: pi; password: raspberry`
+Zugangsdaten 
+```
+username: pi
+password: raspberry
+```
+
+## Passwort ändern
+
+```
+sudo passwd
+```
 
 ## Ordnerfreigabe
 
 ### via samba
-todo :ghost:
+Auf dem RPi verbinden und folgende Befehle eingeben:
+```
+sudo apt-get update
+sudo apt-get install samba samba-common-bin
+```
+Nach erfolgreicher Installation die Konfiguration anpassen
+```
+sudo nano /etc/samba/smb.conf
+```
+Und folgendes hinzufügen:
+```
+[pishare]
+   valid users = pi
+   guest ok    = no
+   path        = /home/pi
+   writeable   = yes
+```
+Noch das samba Passwort für den pi Nutzer anlegen und Service neustarten
+```
+sudo smbpasswd -a pi
+sudo service samba reload
+```
+
+Im Windows kann jetzt ein Netzlaufwerk angewählt werden "\\raspberrypi"
 
 ### via SSH
 Ordnern lokal mounten mit dem Befehl:
-`sshfs pi@raspberrypi:/home/pi /home/$USER/Projekte/RaspberryHomeMount/`
+```
+sshfs pi@raspberrypi:/home/pi /home/$USER/Projekte/RaspberryHomeMount/
+```

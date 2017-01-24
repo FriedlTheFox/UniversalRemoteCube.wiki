@@ -60,6 +60,6 @@ sshfs pi@raspberrypi:/home/pi /home/$USER/Projekte/RaspberryHomeMount/
 Wenn Zugang vorhanden ist und alles fertig für den Start, dann [Shell Skript](https://github.com/FriedlTheFox/UniversalRemoteCube/blob/master/fresh_start.sh) auf den RPi kopieren, ausfühbar machen, prüfen und starten. Der Rest geht von alleine :+1:
 ```
 sudo chmod +x fresh_start.sh
-ls-lisa
+ls -lisa
 ./fresh_start.sh
 ```

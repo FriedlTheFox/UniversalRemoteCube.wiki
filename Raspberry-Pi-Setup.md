@@ -1,11 +1,11 @@
 # Grundeinstellungen
 
-## Image vorbereiten
+## 01 Image vorbereiten
 [Anleitung](https://www.raspberrypi.org/documentation/installation/installing-images/) für "RASPBIAN JESSIE LITE Minimal image based on Debian Jessie", da wir ohne Desktop arbeiten wollen.
 
 Aktuelle Version: `2017-01-11-raspbian-jessie-lite.img`
 
-## SSH aktivieren
+## 02 SSH aktivieren
 
 Anleitung [hier](https://tutorials-raspberrypi.de/raspberry-pi-ssh-windows-zugriff-putty/) gefunden.
 
@@ -21,22 +21,21 @@ password: raspberry
 
 Mit `passwd` kann das Kennwort geändert werden.
 
-## Netzwerkzugriff
+## 03 Netzwerkzugriff
 
 Falls kein LAN zur Verfügung steht, kann die W-LAN-Verbindung wie in der [Anleitung](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md) beschrieben via `wpa-supplicant` eingerichtet werden. 
 
-
-## SSH-Zugriff
+## 04 SSH nutzen
 
 Nun kann der RPi via SSH im Netzwerk angesteuert werden. Unter Windows eignet sich dafür zB. [PuTTy](http://raspberrypiguide.de/howtos/ssh-zugriff-unter-raspbian-einrichten/). Da sich die IP-Adresse ändern kann, ist es sinnvoll, eine statische IP per [DHCPCD](https://www.elektronik-kompendium.de/sites/raspberry-pi/1912151.htm) oder Router-Einstellungen einzurichten. 
 
-## git installieren
+## 05 git installieren
 
 ```
 sudo apt-get install git
 ```
 
-## PreInstallScript starten
+## 06 PreInstallScript laden und starten
 
 Das Skript auf den RPi laden, Dateirechte ändern und ausführen:
 ```
@@ -51,6 +50,7 @@ rm fresh_start.sh
 cd Projekte/UniversalRemoteCube
 ```
 :+1: und los geht`s!
+
 ***
 
 ## Ordnerfreigabe

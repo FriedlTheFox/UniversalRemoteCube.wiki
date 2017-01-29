@@ -21,6 +21,16 @@ password: raspberry
 
 Mit `passwd` kann das Kennwort geändert werden.
 
+## Netzwerkzugriff
+
+Falls kein LAN zur Verfügung steht, kann die W-LAN-Verbindung wie in der [Anleitung](https://www.raspberrypi.org/documentation/configuration/wireless/wireless-cli.md) beschrieben via `wpa-supplicant` eingerichtet werden. 
+
+
+## SSH-Zugriff
+
+Nun kann der RPi via SSH im Netzwerk angesteuert werden. Unter Windows eignet sich dafür zB. [PuTTy](http://raspberrypiguide.de/howtos/ssh-zugriff-unter-raspbian-einrichten/). Da sich die IP-Adresse ändern kann, ist es sinnvoll, eine statische IP per [DHCPCD](https://www.elektronik-kompendium.de/sites/raspberry-pi/1912151.htm) oder Router-Einstellungen einzurichten. 
+
+
 ## Ordnerfreigabe
 
 ### via samba
@@ -47,7 +57,7 @@ sudo smbpasswd -a pi
 sudo service samba reload
 ```
 
-Im Windows kann jetzt ein Netzlaufwerk angewählt werden "\\\\raspberrypi"
+Im Windows kann jetzt ein Netzlaufwerk angewählt werden "\\\\raspberrypi\\pishare"
 
 ### via SSH
 Ordnern lokal mounten mit dem Befehl:

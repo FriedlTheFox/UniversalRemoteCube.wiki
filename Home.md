@@ -1,4 +1,4 @@
-Hallo, du bist im UniversalRemoteCube Wiki! Besorg die einen RaspberryPi und richte diesen nach der [[Anleitung|Raspberry-Pi-Setup]] ein.
+Hallo, du bist im UniversalRemoteCube Wiki! Besorg dir einen RaspberryPi und richte diesen nach der [[Anleitung|Raspberry-Pi-Setup]] ein.
 
 # Überblick
 

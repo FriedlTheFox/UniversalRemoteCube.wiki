@@ -30,6 +30,28 @@ Falls kein LAN zur Verfügung steht, kann die W-LAN-Verbindung wie in der [Anlei
 
 Nun kann der RPi via SSH im Netzwerk angesteuert werden. Unter Windows eignet sich dafür zB. [PuTTy](http://raspberrypiguide.de/howtos/ssh-zugriff-unter-raspbian-einrichten/). Da sich die IP-Adresse ändern kann, ist es sinnvoll, eine statische IP per [DHCPCD](https://www.elektronik-kompendium.de/sites/raspberry-pi/1912151.htm) oder Router-Einstellungen einzurichten. 
 
+## git installieren
+
+```
+sudo apt-get install git
+```
+
+## PreInstallScript starten
+
+Das Skript auf den RPi laden, Dateirechte ändern und ausführen:
+```
+wget https://raw.githubusercontent.com/FriedlTheFox/UniversalRemoteCube/master/fresh_start.sh
+sudo chmod +x fresh_start.sh
+ls -lisa
+./fresh_start.sh
+```
+Skript im aktuellen Verzeichnis löschen und im Projektverzeichnis loslegen.
+```
+rm fresh_start.sh
+cd Projekte/UniversalRemoteCube
+```
+:+1: und los geht`s!
+***
 
 ## Ordnerfreigabe
 
@@ -63,13 +85,4 @@ Im Windows kann jetzt ein Netzlaufwerk angewählt werden "\\\\raspberrypi\\pisha
 Ordnern lokal mounten mit dem Befehl:
 ```
 sshfs pi@raspberrypi:/home/pi /home/$USER/Projekte/RaspberryHomeMount/
-```
-
-# Install Skript
-
-Wenn Zugang vorhanden ist und alles fertig für den Start, dann [Shell Skript](https://github.com/FriedlTheFox/UniversalRemoteCube/blob/master/fresh_start.sh) auf den RPi kopieren, ausfühbar machen, prüfen und starten. Der Rest geht von alleine :+1:
-```
-sudo chmod +x fresh_start.sh
-ls -lisa
-./fresh_start.sh
 ```

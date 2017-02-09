@@ -28,7 +28,9 @@ git clone <url>
 
 2. Änderungen vorschlagen
 ```
-git add *
+git add -A   # all (new, modified, deleted)
+git add .    # only new files and changes
+git add -u   # only changes and deleted files
 git add <filename>
 ```
 

@@ -56,30 +56,68 @@ cd Projekte/UniversalRemoteCube
 ## Ordnerfreigabe
 
 ### via samba
+Eine gute Anleitung habe ich im [elektronik-kompendium](https://www.elektronik-kompendium.de/sites/raspberry-pi/2007071.htm) gefunden.
+
 Auf dem RPi verbinden und folgende Befehle eingeben:
 ```
 sudo apt-get update
-sudo apt-get install samba samba-common-bin
+sudo apt-get install samba samba-common smbclient
+```
+Samba prüfen
+```
+sudo service smbd status
+sudo service nmbd status
 ```
 Nach erfolgreicher Installation die Konfiguration anpassen
 ```
+sudo mv /etc/samba/smb.conf /etc/samba/smb_backup.conf
 sudo nano /etc/samba/smb.conf
 ```
 Und folgendes hinzufügen:
 ```
-[pishare]
-   valid users = pi
-   guest ok    = no
-   path        = /home/pi
-   writeable   = yes
+[global]
+workgroup = WORKGROUP
+security = user
+encrypt passwords = yes
+```
+Konfigurationsdaten testen mit
+```
+testparm
+```
+Samba prüfen
+```
+sudo service smbd status
+sudo service nmbd status
+```
+Rechte auf Ordner für pi Nutzer einstellen
+```
+sudo chown pi:pi ~/Projekte/UniversalRemoteCube/
+sudo chmod 700 ~/Projekte/UniversalRemoteCube/
+```
+Freigabe in Konfiguration einstellen
+```
+sudo nano /etc/samba/smb.conf
+```
+```
+[SambaPi]
+comment = Samba-Pi-Freigabe
+path = /home/pi/Projekte/UniversalRemoteCube/
+read only = no
+```
+Konfiguration testen und Server neustarten
+```
+testparm
+sudo service smbd restart
+sudo service nmbd restart
 ```
 Noch das samba Passwort für den pi Nutzer anlegen und Service neustarten
 ```
 sudo smbpasswd -a pi
 sudo service samba reload
+sudo smbpasswd -d pi
+sudo smbpasswd -e pi
 ```
-
-Im Windows kann jetzt ein Netzlaufwerk angewählt werden "\\\\raspberrypi\\pishare"
+Im Windows kann jetzt ein Netzlaufwerk angewählt werden "\\\\raspberrypi\\SambaPi"
 
 ### via SSH
 Ordnern lokal mounten mit dem Befehl:

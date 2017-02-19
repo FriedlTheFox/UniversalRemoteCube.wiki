@@ -2,36 +2,50 @@
 
 ## Aufgaben
 
-- Signale empfangen
-- Signalinformationen speichern und verwalten
-- Signale senden
+- [x] Signale empfangen
+- [x] Signalinformationen speichern und verwalten
+- [x] Signale senden
+- [ ] Alles mit Python zum Laufen zu bekommen
 
 ## LIRC Bibliothek einrichten
 
-Das bash Skript setup.sh arbeitet folgende Schritte ab:
-- /etc/modules erweitern
-- /etc/lirc/hardware.conf ersetzen
-- /boot/config.txt anpassen
+Das bash Skript [lib/infrared/scripts/setup.sh](https://github.com/FriedlTheFox/UniversalRemoteCube/blob/master/lib/infrared/scripts/setup.sh) arbeitet folgende Schritte ab:
 
-Skript wenn benötigt manuell ausführen:
+1. /etc/modules erweitern
+2. /etc/lirc/hardware.conf ersetzen
+3. /boot/config.txt anpassen
 
-#```~/Projekte/UniversalRemoteCube/lib/infrared/scripts $ sudo ./setup.sh```
+Skript wenn benötigt manuell ausführen. 
+
+```~/Projekte/UniversalRemoteCube/lib/infrared/scripts $ sudo ./setup.sh```
+
+**Hinweise:**
+* Dieses Skript wird später in das Init-Skript eingebaut (siehe [Ticket #7](https://github.com/FriedlTheFox/UniversalRemoteCube/issues/7))
+* Evtl. einen Neustart durchführen, damit alle Änderungen wirksam werden.
 
 ## Empfangseinheit
 
-Aktuell wird ein TSOP4838 verwendet und wiefolgt verdrahtet:
-[Bild]
+### Schaltung TSOP4838
+Aktuell wird ein TSOP4838 verwendet und wie folgt verdrahtet:
+
+![TSOP4838](https://raw.githubusercontent.com/wiki/FriedlTheFox/UniversalRemoteCube/Bilder/dummy.PNG)
 
 ### Testen des Aufbaus
+Der Empfangsaufbau kann mit dem [irrecord_test.sh Skript](https://github.com/FriedlTheFox/UniversalRemoteCube/blob/master/lib/infrared/scripts/irrecord_test.sh) getestet werden.
 
-#```~/Projekte/UniversalRemoteCube/lib/infrared/scripts $ sudo ./irrecord_test.sh```
-[Bild]
+```~/Projekte/UniversalRemoteCube/lib/infrared/scripts $ sudo ./irrecord_test.sh```
 
-### Konfiguration für Fernbedieung erstellen
+![LogAusgabe](https://raw.githubusercontent.com/wiki/FriedlTheFox/UniversalRemoteCube/Bilder/irrecord_test.PNG)
 
-#```~/Projekte/UniversalRemoteCube/lib/infrared/scripts $ sudo ./irrecord.sh```
+### Konfiguration für Fernbedienung erstellen
+Um eine Fernbedienung nutzen zu können, muss zunächst diese angelernt werden. Dies erfolgt mit dem [irrecord.sh Skript](https://github.com/FriedlTheFox/UniversalRemoteCube/blob/master/lib/infrared/scripts/irrecord.sh) und erstellt automatisch eine Konfigurationsdatei.
 
-#```
+```~/Projekte/UniversalRemoteCube/lib/infrared/scripts $ sudo ./irrecord.sh```
+
+Eine **lircd.config** könnte wie folgt aussehen:
+
+```
+#
 # Please make this file available to others
 # by sending it to <lirc@bartelmus.de>
 #
@@ -70,15 +84,27 @@ begin remote
 end remote
 ```
 
-
 ## Sendeeinheit
 
-#```~/Projekte/UniversalRemoteCube/lib/infrared/scripts $ sudo ./irsend_test.sh```
-[Bild]
+### Schaltung IR-LED
+Für das Senden wird ein IR-LED verwendet und ist wie folgt verdrahtet:
+
+![irLED](https://raw.githubusercontent.com/wiki/FriedlTheFox/UniversalRemoteCube/Bilder/dummy.PNG)
+
+### Testen des Aufbaus
+Der Sendeaufbau kann mit dem [irsend_test.sh Skript](https://github.com/FriedlTheFox/UniversalRemoteCube/blob/master/lib/infrared/scripts/irsend_test.sh) getestet werden.
+
+```~/Projekte/UniversalRemoteCube/lib/infrared/scripts $ sudo ./irsend_test.sh```
+
+![LogAusgabe](https://raw.githubusercontent.com/wiki/FriedlTheFox/UniversalRemoteCube/Bilder/irsend_test.PNG)
+
+Die KEYs sollten sich analog zu den Ferbedienungstasten verhalten.
 
 ## LIRC Bibliothek & Python
 
 Für den RPi 2 ist folgende Einstellung notwendig:
+
+**TODO**
 
 ## Probleme und aktuelle Lösungen
 1. Modul lirc kann nicht gefunden werden --> reboot

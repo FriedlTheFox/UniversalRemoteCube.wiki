@@ -100,6 +100,11 @@ Der Sendeaufbau kann mit dem [irsend_test.sh Skript](https://github.com/FriedlTh
 
 Die KEYs sollten sich analog zu den Ferbedienungstasten verhalten.
 
+## Aktueller Aufbau
+
+![Gesamtaufbau](https://raw.githubusercontent.com/wiki/FriedlTheFox/UniversalRemoteCube/Bilder/IR_Modul.jpg)
+
+
 ## LIRC Bibliothek & Python
 
 Für den RPi 2 ist folgende Einstellung notwendig:

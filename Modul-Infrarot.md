@@ -28,7 +28,7 @@ Skript wenn benötigt manuell ausführen.
 ### Schaltung TSOP4838
 Aktuell wird ein TSOP4838 verwendet und wie folgt verdrahtet:
 
-![TSOP4838](http://placekitten.com/200/300)
+![TSOP4838](https://raw.githubusercontent.com/wiki/FriedlTheFox/UniversalRemoteCube/Bilder/dummy.PNG)
 
 ### Testen des Aufbaus
 Der Empfangsaufbau kann mit dem [irrecord_test.sh Skript](https://github.com/FriedlTheFox/UniversalRemoteCube/blob/master/lib/infrared/scripts/irrecord_test.sh) getestet werden.
@@ -89,7 +89,7 @@ end remote
 ### Schaltung IR-LED
 Für das Senden wird ein IR-LED verwendet und ist wie folgt verdrahtet:
 
-![irLED](http://placekitten.com/200/300)
+![irLED](https://raw.githubusercontent.com/wiki/FriedlTheFox/UniversalRemoteCube/Bilder/dummy.PNG)
 
 ### Testen des Aufbaus
 Der Sendeaufbau kann mit dem [irsend_test.sh Skript](https://github.com/FriedlTheFox/UniversalRemoteCube/blob/master/lib/infrared/scripts/irsend_test.sh) getestet werden.

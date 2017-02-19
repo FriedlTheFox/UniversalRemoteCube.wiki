@@ -104,6 +104,11 @@ Die KEYs sollten sich analog zu den Ferbedienungstasten verhalten.
 
 ![Gesamtaufbau](https://raw.githubusercontent.com/wiki/FriedlTheFox/UniversalRemoteCube/Bilder/IR_Modul.jpg)
 
+Beschreibung:
+* links ein BreakoutBord fürs Steckbrett
+* unterer Empfänger ist der TSOP4838 inkl. gelber Indikator-LED (verbunden mit Pin 18)
+* oberer Empfänger ist der TSOP31256 inkl. gelber Indikator-LED (nicht verbunden)
+* rechts IR-LED inkl. Transistorbeschaltung (verbunden mit Pin 17)
 
 ## LIRC Bibliothek & Python
 
